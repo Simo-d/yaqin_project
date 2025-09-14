@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "About" %} - Yaqin.ma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h1 class="mb-4">{% trans "About Yaqin.ma" %}</h1>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Our Mission" %}</h3>
+                    <p class="lead">
+                        {% trans "Yaqin.ma is dedicated to combating misinformation in the digital age by providing advanced AI-powered news verification tools for Arabic, English, and French content." %}
+                    </p>
+                    <p>
+                        {% trans "In an era where information spreads rapidly across social media and digital platforms, distinguishing between authentic news and misinformation has become increasingly challenging. Our platform addresses this critical need by leveraging cutting-edge artificial intelligence and machine learning technologies." %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "How It Works" %}</h3>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-robot text-primary"></i> {% trans "AI Analysis" %}</h5>
+                            <p>{% trans "We use multiple machine learning models to analyze linguistic patterns, writing styles, and content structure to identify potential fake news." %}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-search text-info"></i> {% trans "Fact Checking" %}</h5>
+                            <p>{% trans "Our system extracts key claims from articles and cross-references them with trusted fact-checking databases and verified sources." %}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-newspaper text-success"></i> {% trans "Source Reputation" %}</h5>
+                            <p>{% trans "We maintain a comprehensive database of news sources, tracking their historical accuracy and credibility over time." %}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="fas fa-balance-scale text-warning"></i> {% trans "Bias Detection" %}</h5>
+                            <p>{% trans "Our algorithms identify potential political, emotional, or sensational bias in news reporting to provide a balanced assessment." %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Technology Stack" %}</h3>
+                    <p>{% trans "Yaqin.ma is built using state-of-the-art technologies:" %}</p>
+                    <ul>
+                        <li><strong>Django 5.0:</strong> {% trans "A powerful Python web framework for rapid development" %}</li>
+                        <li><strong>Transformers & BERT:</strong> {% trans "Advanced NLP models for text analysis" %}</li>
+                        <li><strong>AraBERT:</strong> {% trans "Specialized models for Arabic language processing" %}</li>
+                        <li><strong>PostgreSQL:</strong> {% trans "Robust database for reliable data storage" %}</li>
+                        <li><strong>Bootstrap 5:</strong> {% trans "Modern responsive UI framework" %}</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Academic Project" %}</h3>
+                    <p>
+                        {% trans "This platform was developed as part of a Master's degree project in Artificial Intelligence and Analytics (IAA). It demonstrates the practical application of advanced Django features and machine learning integration in addressing real-world challenges." %}
+                    </p>
+                    <p>
+                        <strong>{% trans "Key Django Features Implemented:" %}</strong>
+                    </p>
+                    <ul>
+                        <li>{% trans "Custom User Model with extended authentication" %}</li>
+                        <li>{% trans "Class-Based Views for clean, reusable code" %}</li>
+                        <li>{% trans "Custom Middleware for rate limiting and analytics" %}</li>
+                        <li>{% trans "Internationalization with RTL support for Arabic" %}</li>
+                        <li>{% trans "Advanced ORM queries with optimization" %}</li>
+                        <li>{% trans "RESTful API using Django REST Framework" %}</li>
+                        <li>{% trans "Custom Django Admin with actions and filters" %}</li>
+                        <li>{% trans "Signal-based automatic model updates" %}</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h3>{% trans "Contact & Support" %}</h3>
+                    <p>
+                        {% trans "For questions, feedback, or support, please contact us at:" %}
+                        <br>
+                        <i class="fas fa-envelope"></i> <a href="mailto:contact@yaqin.ma">contact@yaqin.ma</a>
+                    </p>
+                    <p>
+                        {% trans "This is an educational project and should not be used as the sole source for news verification in critical situations." %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

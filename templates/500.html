@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Server Error" %} - Yaqin.ma{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1 text-danger">500</h1>
+    <h2 class="mb-4">{% trans "Server Error" %}</h2>
+    <p class="lead mb-4">
+        {% trans "Something went wrong on our end. Please try again later." %}
+    </p>
+    <a href="{% url 'analyzer:home' %}" class="btn btn-primary">
+        <i class="fas fa-home"></i> {% trans "Go to Homepage" %}
+    </a>
+</div>
+{% endblock %}

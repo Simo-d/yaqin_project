@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Methodology" %} - Yaqin.ma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h1 class="mb-4">{% trans "Our Methodology" %}</h1>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                {% trans "Understanding how our AI analyzes news helps you better interpret the results." %}
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Multi-Layer Analysis Approach" %}</h3>
+                    <p>
+                        {% trans "Our system employs a comprehensive multi-layer approach to analyze news articles, combining various AI techniques to provide accurate and reliable results." %}
+                    </p>
+                    
+                    <div class="accordion mt-4" id="methodologyAccordion">
+                        <!-- Layer 1: Linguistic Analysis -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#layer1">
+                                    <strong>{% trans "Layer 1: Linguistic Analysis" %}</strong>
+                                </button>
+                            </h2>
+                            <div id="layer1" class="accordion-collapse collapse show" data-bs-parent="#methodologyAccordion">
+                                <div class="accordion-body">
+                                    <p>{% trans "We analyze the linguistic characteristics of the text:" %}</p>
+                                    <ul>
+                                        <li>{% trans "Writing style and complexity" %}</li>
+                                        <li>{% trans "Grammar and syntax patterns" %}</li>
+                                        <li>{% trans "Emotional language indicators" %}</li>
+                                        <li>{% trans "Clickbait phrases detection" %}</li>
+                                        <li>{% trans "Sensationalist vocabulary" %}</li>
+                                    </ul>
+                                    <div class="alert alert-light">
+                                        <strong>{% trans "Weight in final score:" %}</strong> 30%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Layer 2: Source Reputation -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#layer2">
+                                    <strong>{% trans "Layer 2: Source Reputation Analysis" %}</strong>
+                                </button>
+                            </h2>
+                            <div id="layer2" class="accordion-collapse collapse" data-bs-parent="#methodologyAccordion">
+                                <div class="accordion-body">
+                                    <p>{% trans "We evaluate the credibility of the news source:" %}</p>
+                                    <ul>
+                                        <li>{% trans "Historical accuracy track record" %}</li>
+                                        <li>{% trans "Domain age and registration" %}</li>
+                                        <li>{% trans "Editorial standards" %}</li>
+                                        <li>{% trans "Transparency of ownership" %}</li>
+                                        <li>{% trans "Previous fake news incidents" %}</li>
+                                    </ul>
+                                    <div class="alert alert-light">
+                                        <strong>{% trans "Weight in final score:" %}</strong> 20%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Layer 3: Fact Checking -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#layer3">
+                                    <strong>{% trans "Layer 3: Automated Fact Checking" %}</strong>
+                                </button>
+                            </h2>
+                            <div id="layer3" class="accordion-collapse collapse" data-bs-parent="#methodologyAccordion">
+                                <div class="accordion-body">
+                                    <p>{% trans "We extract and verify factual claims:" %}</p>
+                                    <ul>
+                                        <li>{% trans "Identification of verifiable claims" %}</li>
+                                        <li>{% trans "Cross-reference with fact databases" %}</li>
+                                        <li>{% trans "Statistical claims verification" %}</li>
+                                        <li>{% trans "Quote attribution checking" %}</li>
+                                        <li>{% trans "Date and timeline consistency" %}</li>
+                                    </ul>
+                                    <div class="alert alert-light">
+                                        <strong>{% trans "Weight in final score:" %}</strong> 35%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Layer 4: Bias Detection -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#layer4">
+                                    <strong>{% trans "Layer 4: Bias and Manipulation Detection" %}</strong>
+                                </button>
+                            </h2>
+                            <div id="layer4" class="accordion-collapse collapse" data-bs-parent="#methodologyAccordion">
+                                <div class="accordion-body">
+                                    <p>{% trans "We identify various forms of bias:" %}</p>
+                                    <ul>
+                                        <li>{% trans "Political bias indicators" %}</li>
+                                        <li>{% trans "Emotional manipulation" %}</li>
+                                        <li>{% trans "Cherry-picking of facts" %}</li>
+                                        <li>{% trans "Misleading headlines" %}</li>
+                                        <li>{% trans "Context manipulation" %}</li>
+                                    </ul>
+                                    <div class="alert alert-light">
+                                        <strong>{% trans "Weight in final score:" %}</strong> 15%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Verdict Categories" %}</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{% trans "Verdict" %}</th>
+                                    <th>{% trans "Score Range" %}</th>
+                                    <th>{% trans "Description" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-success">{% trans "Real News" %}</span></td>
+                                    <td>80-100%</td>
+                                    <td>{% trans "High credibility, verified facts, reputable source" %}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-info">{% trans "Mostly True" %}</span></td>
+                                    <td>65-79%</td>
+                                    <td>{% trans "Generally accurate with minor issues" %}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">{% trans "Unclear" %}</span></td>
+                                    <td>35-64%</td>
+                                    <td>{% trans "Mixed signals, requires further verification" %}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-warning">{% trans "Mostly False" %}</span></td>
+                                    <td>20-34%</td>
+                                    <td>{% trans "Contains significant inaccuracies" %}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-danger">{% trans "Fake News" %}</span></td>
+                                    <td>0-19%</td>
+                                    <td>{% trans "False information, unreliable source" %}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-primary">{% trans "Satire" %}</span></td>
+                                    <td>N/A</td>
+                                    <td>{% trans "Intentional parody or satirical content" %}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>{% trans "Machine Learning Models" %}</h3>
+                    <p>{% trans "We utilize state-of-the-art ML models optimized for each language:" %}</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">{% trans "Arabic" %}</h5>
+                                    <ul class="small">
+                                        <li>AraBERT v2</li>
+                                        <li>AraGPT2</li>
+                                        <li>CAMeLBERT</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">{% trans "English" %}</h5>
+                                    <ul class="small">
+                                        <li>RoBERTa</li>
+                                        <li>BERT-base</li>
+                                        <li>DistilBERT</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">{% trans "French" %}</h5>
+                                    <ul class="small">
+                                        <li>CamemBERT</li>
+                                        <li>FlauBERT</li>
+                                        <li>mBERT</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h3>{% trans "Limitations & Disclaimers" %}</h3>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>{% trans "Important:" %}</strong>
+                        {% trans "While our AI system is highly accurate, it should not be used as the sole source for critical decision-making. Always cross-reference important information with multiple trusted sources." %}
+                    </div>
+                    <ul>
+                        <li>{% trans "Accuracy rate: ~85-90% depending on content type" %}</li>
+                        <li>{% trans "Works best with text-based news articles" %}</li>
+                        <li>{% trans "Limited effectiveness on opinion pieces and editorials" %}</li>
+                        <li>{% trans "Cannot verify images or videos (yet)" %}</li>
+                        <li>{% trans "Requires sufficient text content for accurate analysis" %}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

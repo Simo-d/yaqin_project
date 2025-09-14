@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow admin and API endpoints
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://yaqin.ma/sitemap.xml

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "News Sources" %} - Yaqin.ma{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">
+        <i class="fas fa-newspaper"></i> {% trans "News Sources Database" %}
+    </h2>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">{% trans "Language" %}</label>
+                    <select name="language" class="form-select">
+                        <option value="">{% trans "All Languages" %}</option>
+                        <option value="ar" {% if request.GET.language == 'ar' %}selected{% endif %}>{% trans "Arabic" %}</option>
+                        <option value="en" {% if request.GET.language == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+                        <option value="fr" {% if request.GET.language == 'fr' %}selected{% endif %}>{% trans "French" %}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{% trans "Trust Level" %}</label>
+                    <select name="trust_level" class="form-select">
+                        <option value="">{% trans "All Levels" %}</option>
+                        <option value="high" {% if request.GET.trust_level == 'high' %}selected{% endif %}>{% trans "High" %} (70%+)</option>
+                        <option value="medium" {% if request.GET.trust_level == 'medium' %}selected{% endif %}>{% trans "Medium" %} (40-70%)</option>
+                        <option value="low" {% if request.GET.trust_level == 'low' %}selected{% endif %}>{% trans "Low" %} (<40%)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">{% trans "Sort By" %}</label>
+                    <select name="sort" class="form-select">
+                        <option value="-trust_score">{% trans "Trust Score" %} ↓</option>
+                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>{% trans "Name" %} A-Z</option>
+                        <option value="-total_articles_analyzed" {% if request.GET.sort == '-total_articles_analyzed' %}selected{% endif %}>{% trans "Most Analyzed" %}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary d-block w-100">
+                        <i class="fas fa-filter"></i> {% trans "Apply Filters" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Sources Table -->
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>{% trans "Source Name" %}</th>
+                    <th>{% trans "Domain" %}</th>
+                    <th>{% trans "Language" %}</th>
+                    <th>{% trans "Trust Score" %}</th>
+                    <th>{% trans "Articles Analyzed" %}</th>
+                    <th>{% trans "Status" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for source in sources %}
+                <tr>
+                    <td>
+                        <strong>{{ source.name }}</strong>
+                    </td>
+                    <td>
+                        <a href="https://{{ source.domain }}" target="_blank" rel="noopener">
+                            {{ source.domain }} <i class="fas fa-external-link-alt small"></i>
+                        </a>
+                    </td>
+                    <td>
+                        {% if source.language == 'ar' %}
+                            <span class="badge bg-info">{% trans "Arabic" %}</span>
+                        {% elif source.language == 'fr' %}
+                            <span class="badge bg-warning">{% trans "French" %}</span>
+                        {% elif source.language == 'en' %}
+                            <span class="badge bg-primary">{% trans "English" %}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{% trans "Multi" %}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar {% if source.trust_score >= 70 %}bg-success{% elif source.trust_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}"
+                                 style="width: {{ source.trust_score }}%">
+                                {{ source.trust_score|floatformat:0 }}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ source.total_articles_analyzed }}</td>
+                    <td>
+                        {% if source.is_verified %}
+                            <span class="badge bg-success">{% trans "Verified" %}</span>
+                        {% elif source.is_blacklisted %}
+                            <span class="badge bg-danger">{% trans "Blacklisted" %}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ source.reputation_label }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        {% trans "No sources found matching your criteria." %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav>
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                        {% trans "First" %}
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                        {% trans "Previous" %}
+                    </a>
+                </li>
+            {% endif %}
+            
+            <li class="page-item active">
+                <span class="page-link">
+                    {% trans "Page" %} {{ page_obj.number }} {% trans "of" %} {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                        {% trans "Next" %}
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                        {% trans "Last" %}
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

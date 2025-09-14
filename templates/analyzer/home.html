@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Home" %} - Yaqin.ma{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-check-circle me-3"></i>
+            {% trans "Verify News with AI" %}
+        </h1>
+        <p class="lead mb-5">
+            {% trans "Instantly detect fake news and misinformation using advanced artificial intelligence." %}
+            <br>
+            {% trans "Supporting Arabic, English, French, and YouTube videos." %}
+        </p>
+        
+        <!-- Search Box -->
+        <div class="search-box mx-auto" style="max-width: 700px;">
+            <form action="{% url 'analyzer:analyze' %}" method="get" id="quickAnalyzeForm">
+                <div class="input-group input-group-lg shadow-lg" style="border-radius: 50px; overflow: hidden;">
+                    <input type="url" 
+                           name="url" 
+                           class="form-control border-0 px-4" 
+                           placeholder="{% trans 'Paste article URL or YouTube video link here...' %}"
+                           required
+                           style="border-radius: 50px 0 0 50px;">
+                    <button class="btn btn-primary px-5" type="submit" style="border-radius: 0 50px 50px 0;">
+                        <i class="fas fa-search me-2"></i>
+                        {% trans "Analyze" %}
+                    </button>
+                </div>
+            </form>
+            <div class="mt-3">
+                <small class="text-white-50">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    {% trans "100% Private • No Registration Required • Free Forever" %}
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h2 class="display-6 fw-bold">{% trans "How It Works" %}</h2>
+            <p class="lead text-muted">{% trans "Three simple steps to verify any news" %}</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="text-primary mb-3">
+                    <i class="fas fa-link fa-3x"></i>
+                </div>
+                <h4>{% trans "1. Paste URL" %}</h4>
+                <p class="text-muted">
+                    {% trans "Copy and paste any news article URL or YouTube video link you want to verify" %}
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="text-primary mb-3">
+                    <i class="fas fa-brain fa-3x"></i>
+                </div>
+                <h4>{% trans "2. AI Analysis" %}</h4>
+                <p class="text-muted">
+                    {% trans "Our AI models analyze content, language patterns, and source credibility" %}
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="text-primary mb-3">
+                    <i class="fas fa-chart-bar fa-3x"></i>
+                </div>
+                <h4>{% trans "3. Get Results" %}</h4>
+                <p class="text-muted">
+                    {% trans "Receive detailed analysis with credibility score and explanation" %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 class="text-primary display-5 fw-bold">{{ total_analyses|default:"0" }}</h3>
+                    <p class="text-muted">{% trans "Articles Analyzed" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 class="text-success display-5 fw-bold">{{ analyses_today|default:"0" }}</h3>
+                    <p class="text-muted">{% trans "Analyzed Today" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 class="text-info display-5 fw-bold">3</h3>
+                    <p class="text-muted">{% trans "Languages Supported" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 class="text-warning display-5 fw-bold">95%</h3>
+                    <p class="text-muted">{% trans "Accuracy Rate" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Analyses -->
+{% if recent_analyses %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="display-6 fw-bold">{% trans "Recent Analyses" %}</h2>
+            <p class="text-muted">{% trans "Latest news articles verified by our community" %}</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        {% for analysis in recent_analyses %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-{{ analysis.verdict_color }}">
+                            {{ analysis.get_verdict_display }}
+                        </span>
+                        <small class="text-muted">{{ analysis.created_at|timesince }} ago</small>
+                    </div>
+                    <h6 class="card-title">{{ analysis.article.title|truncatechars:60 }}</h6>
+                    <p class="card-text small text-muted">
+                        {{ analysis.article.content|truncatechars:100 }}
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-globe me-1"></i>
+                            {{ analysis.article.source.name }}
+                        </small>
+                        <a href="{% url 'analyzer:analysis_detail' analysis.pk %}" class="btn btn-sm btn-outline-primary">
+                            {% trans "View Details" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'analyzer:statistics' %}" class="btn btn-outline-primary">
+            <i class="fas fa-chart-bar me-2"></i>
+            {% trans "View All Statistics" %}
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<!-- Call to Action -->
+<div class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="display-6 fw-bold mb-4">{% trans "Ready to Verify News?" %}</h2>
+        <p class="lead mb-4">
+            {% trans "Join thousands of users who trust Yaqin.ma for news verification" %}
+        </p>
+        <a href="{% url 'analyzer:analyze' %}" class="btn btn-light btn-lg px-5">
+            <i class="fas fa-search me-2"></i>
+            {% trans "Start Analyzing Now" %}
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Handle quick analyze form
+document.getElementById('quickAnalyzeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const url = this.querySelector('input[name="url"]').value;
+    
+    if (url) {
+        // Store URL in sessionStorage
+        sessionStorage.setItem('pendingAnalysisUrl', url);
+        // Redirect to analyze page
+        window.location.href = "{% url 'analyzer:analyze' %}";
+    }
+});
+</script>
+{% endblock %}

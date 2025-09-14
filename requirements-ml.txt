@@ -1,0 +1,10 @@
+# Requirements with ML support
+Django
+beautifulsoup4
+requests
+
+# Machine Learning
+transformers
+torch
+scikit-learn
+numpy

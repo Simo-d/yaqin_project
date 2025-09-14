@@ -1,0 +1,192 @@
+[
+  {
+    "model": "analyzer.newssource",
+    "pk": 1,
+    "fields": {
+      "domain": "bbc.com",
+      "name": "BBC News",
+      "country": "GB",
+      "language": "en",
+      "trust_score": 92.5,
+      "total_articles_analyzed": 150,
+      "fake_articles_count": 2,
+      "verified_articles_count": 140,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "Trusted international news source",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 2,
+    "fields": {
+      "domain": "aljazeera.net",
+      "name": "Al Jazeera",
+      "country": "QA",
+      "language": "ar",
+      "trust_score": 85.0,
+      "total_articles_analyzed": 120,
+      "fake_articles_count": 5,
+      "verified_articles_count": 100,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "Major Arabic news network",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 3,
+    "fields": {
+      "domain": "lemonde.fr",
+      "name": "Le Monde",
+      "country": "FR",
+      "language": "fr",
+      "trust_score": 88.5,
+      "total_articles_analyzed": 95,
+      "fake_articles_count": 3,
+      "verified_articles_count": 85,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "Leading French newspaper",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 4,
+    "fields": {
+      "domain": "cnn.com",
+      "name": "CNN",
+      "country": "US",
+      "language": "en",
+      "trust_score": 78.5,
+      "total_articles_analyzed": 200,
+      "fake_articles_count": 15,
+      "verified_articles_count": 160,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "American news network",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 5,
+    "fields": {
+      "domain": "france24.com",
+      "name": "France 24",
+      "country": "FR",
+      "language": "multi",
+      "trust_score": 84.0,
+      "total_articles_analyzed": 80,
+      "fake_articles_count": 4,
+      "verified_articles_count": 70,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "International news channel in multiple languages",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 6,
+    "fields": {
+      "domain": "alarabiya.net",
+      "name": "Al Arabiya",
+      "country": "AE",
+      "language": "ar",
+      "trust_score": 82.0,
+      "total_articles_analyzed": 110,
+      "fake_articles_count": 8,
+      "verified_articles_count": 90,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "Dubai-based Arabic news channel",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 7,
+    "fields": {
+      "domain": "theguardian.com",
+      "name": "The Guardian",
+      "country": "GB",
+      "language": "en",
+      "trust_score": 90.0,
+      "total_articles_analyzed": 180,
+      "fake_articles_count": 5,
+      "verified_articles_count": 165,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "British daily newspaper",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 8,
+    "fields": {
+      "domain": "fake-news-example.com",
+      "name": "Fake News Example",
+      "country": "XX",
+      "language": "en",
+      "trust_score": 15.0,
+      "total_articles_analyzed": 50,
+      "fake_articles_count": 45,
+      "verified_articles_count": 2,
+      "is_verified": false,
+      "is_blacklisted": true,
+      "notes": "Known fake news website - for demonstration",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 9,
+    "fields": {
+      "domain": "hespress.com",
+      "name": "Hespress",
+      "country": "MA",
+      "language": "ar",
+      "trust_score": 75.0,
+      "total_articles_analyzed": 90,
+      "fake_articles_count": 10,
+      "verified_articles_count": 70,
+      "is_verified": false,
+      "is_blacklisted": false,
+      "notes": "Moroccan news website",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newssource",
+    "pk": 10,
+    "fields": {
+      "domain": "lefigaro.fr",
+      "name": "Le Figaro",
+      "country": "FR",
+      "language": "fr",
+      "trust_score": 86.0,
+      "total_articles_analyzed": 100,
+      "fake_articles_count": 6,
+      "verified_articles_count": 88,
+      "is_verified": true,
+      "is_blacklisted": false,
+      "notes": "French daily newspaper",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]

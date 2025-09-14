@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Statistics" %} - Yaqin.ma{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        transition: transform 0.3s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">
+        <i class="fas fa-chart-bar"></i> {% trans "Platform Statistics" %}
+    </h2>
+    
+    <!-- Overview Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card bg-primary text-white">
+                <div class="card-body">
+                    <i class="fas fa-file-alt fa-2x mb-2"></i>
+                    <h3>{{ total_analyses|default:"0" }}</h3>
+                    <p class="mb-0">{% trans "Total Analyses" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card bg-success text-white">
+                <div class="card-body">
+                    <i class="fas fa-newspaper fa-2x mb-2"></i>
+                    <h3>{{ total_articles|default:"0" }}</h3>
+                    <p class="mb-0">{% trans "Articles Processed" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card bg-info text-white">
+                <div class="card-body">
+                    <i class="fas fa-globe fa-2x mb-2"></i>
+                    <h3>{{ total_sources|default:"0" }}</h3>
+                    <p class="mb-0">{% trans "News Sources" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card bg-warning text-white">
+                <div class="card-body">
+                    <i class="fas fa-users fa-2x mb-2"></i>
+                    <h3>{{ visitors_today|default:"0" }}</h3>
+                    <p class="mb-0">{% trans "Visitors Today" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Row -->
+    <div class="row">
+        <!-- Verdict Distribution -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Verdict Distribution" %}</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="verdictChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Language Distribution -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Language Distribution" %}</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="languageChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Daily Trend -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">{% trans "Analysis Trend (Last 30 Days)" %}</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+    
+    <!-- Top Sources Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">{% trans "Top Analyzed Sources" %}</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>{% trans "Rank" %}</th>
+                        <th>{% trans "Source" %}</th>
+                        <th>{% trans "Articles" %}</th>
+                        <th>{% trans "Trust Score" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for source in top_sources %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ source.name }}</td>
+                        <td>{{ source.article_count }}</td>
+                        <td>
+                            <span class="badge {% if source.trust_score >= 70 %}bg-success{% elif source.trust_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ source.trust_score|floatformat:0 }}%
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Verdict Distribution Chart
+const verdictCtx = document.getElementById('verdictChart').getContext('2d');
+new Chart(verdictCtx, {
+    type: 'pie',
+    data: {
+        labels: [
+            {% for stat in verdict_stats %}'{{ stat.verdict }}'{% if not forloop.last %},{% endif %}{% endfor %}
+        ],
+        datasets: [{
+            data: [
+                {% for stat in verdict_stats %}{{ stat.count }}{% if not forloop.last %},{% endif %}{% endfor %}
+            ],
+            backgroundColor: [
+                '#28a745', '#dc3545', '#17a2b8', '#ffc107', '#6c757d', '#007bff'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Language Distribution Chart
+const langCtx = document.getElementById('languageChart').getContext('2d');
+new Chart(langCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            {% for stat in language_stats %}'{{ stat.language|upper }}'{% if not forloop.last %},{% endif %}{% endfor %}
+        ],
+        datasets: [{
+            data: [
+                {% for stat in language_stats %}{{ stat.count }}{% if not forloop.last %},{% endif %}{% endfor %}
+            ],
+            backgroundColor: ['#007bff', '#28a745', '#ffc107']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Daily Trend Chart
+const trendCtx = document.getElementById('trendChart').getContext('2d');
+new Chart(trendCtx, {
+    type: 'line',
+    data: {
+        labels: [
+            {% for day in daily_trend %}'{{ day.date }}'{% if not forloop.last %},{% endif %}{% endfor %}
+        ],
+        datasets: [{
+            label: '{% trans "Analyses" %}',
+            data: [
+                {% for day in daily_trend %}{{ day.count }}{% if not forloop.last %},{% endif %}{% endfor %}
+            ],
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

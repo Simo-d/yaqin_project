@@ -1,0 +1,4 @@
+# Minimal requirements for Yaqin.ma
+Django
+beautifulsoup4
+requests

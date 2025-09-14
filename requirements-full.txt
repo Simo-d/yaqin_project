@@ -1,0 +1,13 @@
+# Requirements with ML and YouTube support
+Django
+beautifulsoup4
+requests
+
+# Machine Learning
+transformers
+torch
+scikit-learn
+numpy
+
+# YouTube Support
+youtube-transcript-api

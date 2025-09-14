@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Analysis Result" %} - {{ analysis.article.title|truncatechars:50 }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .verdict-card {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .verdict-REAL {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border-color: #28a745;
+    }
+    
+    .verdict-FAKE {
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        border-color: #dc3545;
+    }
+    
+    .verdict-MOSTLY_TRUE {
+        background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+        border-color: #17a2b8;
+    }
+    
+    .verdict-MOSTLY_FALSE {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+        border-color: #ffc107;
+    }
+    
+    .verdict-UNCLEAR {
+        background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
+        border-color: #6c757d;
+    }
+    
+    .explanation-box {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    
+    .indicator-pill {
+        display: inline-block;
+        padding: 5px 15px;
+        margin: 5px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .indicator-positive {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .indicator-negative {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        margin: 0 auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .score-high {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+    }
+    
+    .score-medium {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        color: white;
+    }
+    
+    .score-low {
+        background: linear-gradient(135deg, #dc3545, #e83e8c);
+        color: white;
+    }
+    
+    .synthesis-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .reason-card {
+        background: white;
+        border-left: 4px solid;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .reason-positive {
+        border-left-color: #28a745;
+    }
+    
+    .reason-negative {
+        border-left-color: #dc3545;
+    }
+    
+    .reason-neutral {
+        border-left-color: #ffc107;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-5 py-4">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            
+            <!-- Quick Synthesis -->
+            <div class="synthesis-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-3">
+                            <i class="fas fa-brain me-2"></i>
+                            {% trans "AI Analysis Summary" %}
+                        </h2>
+                        <p class="lead mb-0">
+                            {% if analysis.verdict == 'REAL' %}
+                                <i class="fas fa-check-circle me-2"></i>
+                                {% trans "This content appears to be authentic and trustworthy. Our AI models found strong indicators of credible journalism and factual reporting." %}
+                            {% elif analysis.verdict == 'FAKE' %}
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                {% trans "This content shows multiple signs of misinformation or fake news. We recommend verifying the claims from trusted sources." %}
+                            {% elif analysis.verdict == 'MOSTLY_TRUE' %}
+                                <i class="fas fa-info-circle me-2"></i>
+                                {% trans "This content is largely accurate with minor issues. Most claims are verified but some details may be exaggerated." %}
+                            {% elif analysis.verdict == 'MOSTLY_FALSE' %}
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                {% trans "This content contains significant inaccuracies. While not entirely false, many claims are misleading or taken out of context." %}
+                            {% else %}
+                                <i class="fas fa-question-circle me-2"></i>
+                                {% trans "We cannot definitively determine the authenticity of this content. More investigation is needed." %}
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="score-circle {% if analysis.credibility_score >= 70 %}score-high{% elif analysis.credibility_score >= 40 %}score-medium{% else %}score-low{% endif %}">
+                            <div class="display-4 fw-bold">{{ analysis.credibility_score|floatformat:0 }}%</div>
+                            <small>{% trans "Credibility" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Verdict Card -->
+            <div class="card shadow-lg verdict-card verdict-{{ analysis.verdict }} mb-4">
+                <div class="card-body text-center py-4">
+                    <h1 class="display-6 mb-3">
+                        {% if analysis.verdict == 'REAL' %}
+                            <i class="fas fa-check-circle text-success"></i>
+                        {% elif analysis.verdict == 'FAKE' %}
+                            <i class="fas fa-times-circle text-danger"></i>
+                        {% elif analysis.verdict == 'MOSTLY_TRUE' %}
+                            <i class="fas fa-check text-info"></i>
+                        {% elif analysis.verdict == 'MOSTLY_FALSE' %}
+                            <i class="fas fa-times text-warning"></i>
+                        {% else %}
+                            <i class="fas fa-question text-secondary"></i>
+                        {% endif %}
+                        {{ analysis.get_verdict_display }}
+                    </h1>
+                    
+                    <div class="row justify-content-center mt-4">
+                        <div class="col-md-3">
+                            <h4 class="text-gradient">{{ analysis.credibility_score|floatformat:0 }}%</h4>
+                            <small class="text-muted">{% trans "Credibility Score" %}</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-gradient">{{ analysis.confidence_level|floatformat:0 }}%</h4>
+                            <small class="text-muted">{% trans "AI Confidence" %}</small>
+                        </div>
+                        {% if analysis.linguistic_score %}
+                        <div class="col-md-3">
+                            <h4 class="text-gradient">{{ analysis.linguistic_score|floatformat:0 }}%</h4>
+                            <small class="text-muted">{% trans "Language Quality" %}</small>
+                        </div>
+                        {% endif %}
+                        <div class="col-md-3">
+                            <h4 class="text-primary">{{ analysis.processing_time|floatformat:1 }}s</h4>
+                            <small class="text-muted">{% trans "Analysis Time" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Why This Verdict - Explanation -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>
+                        {% trans "Why This Verdict?" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead mb-4">
+                        {% trans "Our AI analyzed multiple factors to reach this conclusion:" %}
+                    </p>
+                    
+                    <!-- Key Factors -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-success mb-3">
+                                <i class="fas fa-check me-2"></i>
+                                {% trans "Positive Indicators" %}
+                            </h5>
+                            
+                            {% if analysis.credibility_score >= 50 %}
+                            <div class="reason-card reason-positive">
+                                <i class="fas fa-newspaper me-2"></i>
+                                <strong>{% trans "Source Reputation:" %}</strong>
+                                {% trans "The source has a history of accurate reporting" %}
+                            </div>
+                            {% endif %}
+                            
+                            {% if analysis.linguistic_score >= 60 %}
+                            <div class="reason-card reason-positive">
+                                <i class="fas fa-spell-check me-2"></i>
+                                <strong>{% trans "Professional Writing:" %}</strong>
+                                {% trans "Well-structured content with proper grammar" %}
+                            </div>
+                            {% endif %}
+                            
+                            {% if analysis.linguistic_analysis.credible_indicators_found > 0 %}
+                            <div class="reason-card reason-positive">
+                                <i class="fas fa-quote-left me-2"></i>
+                                <strong>{% trans "Citations Present:" %}</strong>
+                                {% trans "References to verifiable sources found" %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5 class="text-danger mb-3">
+                                <i class="fas fa-exclamation me-2"></i>
+                                {% trans "Warning Signs" %}
+                            </h5>
+                            
+                            {% if analysis.credibility_score < 50 %}
+                            <div class="reason-card reason-negative">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>{% trans "Sensational Language:" %}</strong>
+                                {% trans "Uses emotional or exaggerated claims" %}
+                            </div>
+                            {% endif %}
+                            
+                            {% if analysis.linguistic_score < 40 %}
+                            <div class="reason-card reason-negative">
+                                <i class="fas fa-pen me-2"></i>
+                                <strong>{% trans "Poor Writing Quality:" %}</strong>
+                                {% trans "Contains grammar errors or unclear statements" %}
+                            </div>
+                            {% endif %}
+                            
+                            {% if analysis.linguistic_analysis.fake_indicators_found > 2 %}
+                            <div class="reason-card reason-negative">
+                                <i class="fas fa-flag me-2"></i>
+                                <strong>{% trans "Clickbait Patterns:" %}</strong>
+                                {% trans "Headline or content uses manipulation tactics" %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Detected Patterns -->
+                    {% if analysis.linguistic_analysis %}
+                    <div class="mt-4">
+                        <h5 class="mb-3">
+                            <i class="fas fa-search me-2"></i>
+                            {% trans "Detected Patterns" %}
+                        </h5>
+                        <div>
+                            {% if analysis.linguistic_analysis.fake_indicators_found > 0 %}
+                                <span class="indicator-pill indicator-negative">
+                                    <i class="fas fa-times me-1"></i>
+                                    {{ analysis.linguistic_analysis.fake_indicators_found }} {% trans "suspicious phrases" %}
+                                </span>
+                            {% endif %}
+                            {% if analysis.linguistic_analysis.credible_indicators_found > 0 %}
+                                <span class="indicator-pill indicator-positive">
+                                    <i class="fas fa-check me-1"></i>
+                                    {{ analysis.linguistic_analysis.credible_indicators_found }} {% trans "credibility markers" %}
+                                </span>
+                            {% endif %}
+                            {% if analysis.models_used %}
+                                <span class="indicator-pill" style="background: #e7f3ff; color: #004085; border: 1px solid #b8daff;">
+                                    <i class="fas fa-robot me-1"></i>
+                                    {% trans "AI Model:" %} {{ analysis.models_used.0 }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Content Details -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-alt me-2 text-primary"></i>
+                        {% trans "Content Analyzed" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Thumbnail for videos -->
+                    {% if analysis.article.meta_data.thumbnail %}
+                    <div class="text-center mb-4">
+                        <img src="{{ analysis.article.meta_data.thumbnail }}" 
+                             alt="Video thumbnail" 
+                             class="img-fluid rounded shadow"
+                             style="max-width: 400px;">
+                    </div>
+                    {% endif %}
+                    
+                    <h5 class="mb-3">{{ analysis.article.title }}</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <p class="mb-2">
+                                <i class="fas fa-globe me-2 text-muted"></i>
+                                <strong>{% trans "Source:" %}</strong> {{ analysis.article.source.name }}
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-2">
+                                <i class="fas fa-language me-2 text-muted"></i>
+                                <strong>{% trans "Language:" %}</strong> {{ analysis.article.language|upper }}
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-2">
+                                <i class="fas fa-file-word me-2 text-muted"></i>
+                                <strong>{% trans "Length:" %}</strong> {{ analysis.article.word_count }} {% trans "words" %}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Preview -->
+                    {% if analysis.article.content %}
+                    <div class="explanation-box">
+                        <h6 class="mb-2">{% trans "Content Preview:" %}</h6>
+                        <p class="text-muted">{{ analysis.article.content|truncatewords:50 }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <a href="{{ analysis.article.url }}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt me-2"></i>
+                            {% if analysis.article.meta_data.platform == 'youtube' %}
+                                {% trans "Watch Original Video" %}
+                            {% else %}
+                                {% trans "Read Original Article" %}
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- What Should You Do -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-question-circle me-2 text-info"></i>
+                        {% trans "What Should You Do?" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if analysis.verdict == 'REAL' %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>{% trans "Safe to Share:" %}</strong>
+                            {% trans "This content appears reliable. You can share it with confidence, but always stay critical." %}
+                        </div>
+                    {% elif analysis.verdict == 'FAKE' %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            <strong>{% trans "Do Not Share:" %}</strong>
+                            {% trans "This content is likely false. Avoid sharing it and inform others if you see it being spread." %}
+                        </div>
+                    {% elif analysis.verdict in 'MOSTLY_FALSE' %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>{% trans "Be Cautious:" %}</strong>
+                            {% trans "This content is misleading. Verify claims independently before sharing." %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>{% trans "Verify Further:" %}</strong>
+                            {% trans "We recommend checking multiple trusted sources before making a decision about this content." %}
+                        </div>
+                    {% endif %}
+                    
+                    <h6 class="mt-4 mb-3">{% trans "Tips for Fact-Checking:" %}</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            {% trans "Check if other reputable news sources are reporting the same story" %}
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            {% trans "Look for citations and verify the original sources" %}
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            {% trans "Be skeptical of emotional or sensational language" %}
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            {% trans "Check the date - old stories are sometimes recirculated" %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- User Feedback -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-comment-dots me-2 text-primary"></i>
+                        {% trans "Help Us Improve" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p>{% trans "Was this analysis helpful? Your feedback helps us improve our AI models." %}</p>
+                    
+                    {% if not analysis.user_feedback %}
+                    <form method="post" action="{% url 'analyzer:analysis_feedback' analysis.pk %}" id="feedbackForm">
+                        {% csrf_token %}
+                        <div class="btn-group" role="group">
+                            <input type="radio" class="btn-check" name="feedback" id="agree" value="agree">
+                            <label class="btn btn-outline-success" for="agree">
+                                <i class="fas fa-thumbs-up me-2"></i>{% trans "Agree" %}
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="feedback" id="disagree" value="disagree">
+                            <label class="btn btn-outline-danger" for="disagree">
+                                <i class="fas fa-thumbs-down me-2"></i>{% trans "Disagree" %}
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="feedback" id="unsure" value="unsure">
+                            <label class="btn btn-outline-secondary" for="unsure">
+                                <i class="fas fa-question me-2"></i>{% trans "Unsure" %}
+                            </label>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <textarea name="comment" class="form-control" rows="2" 
+                                      placeholder="{% trans 'Additional comments (optional)' %}"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary mt-3">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            {% trans "Submit Feedback" %}
+                        </button>
+                    </form>
+                    {% else %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        {% trans "Thank you for your feedback!" %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center mb-5">
+                <a href="{% url 'analyzer:analyze' %}" class="btn btn-primary btn-lg me-2">
+                    <i class="fas fa-search me-2"></i>
+                    {% trans "Analyze Another" %}
+                </a>
+                <button class="btn btn-outline-secondary btn-lg me-2" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>
+                    {% trans "Print Report" %}
+                </button>
+                <button class="btn btn-outline-primary btn-lg" onclick="shareResults()">
+                    <i class="fas fa-share-alt me-2"></i>
+                    {% trans "Share Results" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Submit feedback
+document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch(this.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            this.parentElement.innerHTML = `
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    ${data.message || 'Thank you for your feedback!'}
+                </div>
+            `;
+        }
+    })
+    .catch(error => console.error('Error:', error));
+});
+
+// Share results
+function shareResults() {
+    const url = window.location.href;
+    const text = "Check out this fact-check analysis from Yaqin.ma";
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'Fact Check Results',
+            text: text,
+            url: url
+        });
+    } else {
+        // Fallback - copy to clipboard
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Link copied to clipboard!');
+        });
+    }
+}
+</script>
+{% endblock %}

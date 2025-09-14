@@ -1,0 +1,86 @@
+[
+  {
+    "model": "analyzer.newsarticle",
+    "pk": "550e8400-e29b-41d4-a716-446655440001",
+    "fields": {
+      "url": "https://www.bbc.com/news/example-article-1",
+      "source": 1,
+      "title": "Breaking: Major Scientific Discovery Announced",
+      "content": "Scientists at the International Research Institute have announced a groundbreaking discovery that could revolutionize our understanding of renewable energy. The team, led by Dr. Sarah Johnson, has developed a new type of solar cell that achieves an unprecedented 45% efficiency rate, nearly double the current industry standard. This breakthrough comes after five years of intensive research and could significantly reduce the cost of solar energy production worldwide. The findings were published today in the prestigious journal Nature Energy, with peer reviewers calling it a game-changing development for the renewable energy sector.",
+      "summary": "Scientists announce breakthrough in solar cell technology achieving 45% efficiency.",
+      "author": "John Smith",
+      "published_date": "2024-01-15T10:30:00Z",
+      "language": "en",
+      "word_count": 95,
+      "images_count": 3,
+      "meta_data": {"keywords": ["science", "renewable energy", "solar", "breakthrough"]},
+      "scraping_success": true,
+      "scraping_error": "",
+      "created_at": "2024-01-15T11:00:00Z",
+      "updated_at": "2024-01-15T11:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newsarticle",
+    "pk": "550e8400-e29b-41d4-a716-446655440002",
+    "fields": {
+      "url": "https://www.aljazeera.net/news/example-article-2",
+      "title": "تطورات جديدة في مؤتمر المناخ العالمي",
+      "content": "شهد مؤتمر الأمم المتحدة للمناخ تطورات مهمة اليوم حيث اتفقت الدول المشاركة على خطة عمل جديدة لمواجهة التغير المناخي. وتتضمن الخطة التزامات ملزمة لخفض الانبعاثات بنسبة 50% بحلول عام 2030. وقد أشاد الأمين العام للأمم المتحدة بهذا الاتفاق ووصفه بأنه خطوة تاريخية نحو حماية كوكب الأرض للأجيال القادمة.",
+      "summary": "اتفاق تاريخي في مؤتمر المناخ لخفض الانبعاثات",
+      "source": 2,
+      "author": "محمد أحمد",
+      "published_date": "2024-01-14T14:00:00Z",
+      "language": "ar",
+      "word_count": 72,
+      "images_count": 2,
+      "meta_data": {"keywords": ["مناخ", "بيئة", "الأمم المتحدة"]},
+      "scraping_success": true,
+      "scraping_error": "",
+      "created_at": "2024-01-14T15:00:00Z",
+      "updated_at": "2024-01-14T15:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newsarticle",
+    "pk": "550e8400-e29b-41d4-a716-446655440003",
+    "fields": {
+      "url": "https://www.lemonde.fr/economie/example-article-3",
+      "title": "La Banque Centrale Européenne annonce une baisse des taux d'intérêt",
+      "content": "La Banque Centrale Européenne a surpris les marchés financiers en annonçant une baisse inattendue des taux d'intérêt de 0,25 point de pourcentage. Cette décision vise à stimuler l'économie européenne face aux signes de ralentissement observés ces derniers mois. Christine Lagarde, présidente de la BCE, a souligné que cette mesure était nécessaire pour maintenir la stabilité économique et soutenir la croissance dans la zone euro.",
+      "summary": "La BCE baisse ses taux d'intérêt pour stimuler l'économie",
+      "source": 3,
+      "author": "Marie Dubois",
+      "published_date": "2024-01-13T09:00:00Z",
+      "language": "fr",
+      "word_count": 78,
+      "images_count": 1,
+      "meta_data": {"keywords": ["économie", "BCE", "taux d'intérêt", "Europe"]},
+      "scraping_success": true,
+      "scraping_error": "",
+      "created_at": "2024-01-13T10:00:00Z",
+      "updated_at": "2024-01-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "analyzer.newsarticle",
+    "pk": "550e8400-e29b-41d4-a716-446655440004",
+    "fields": {
+      "url": "https://fake-news-example.com/shocking-story",
+      "title": "SHOCKING: Secret Government Program Revealed!",
+      "content": "BREAKING NEWS!!! You won't believe what we just discovered! Secret documents LEAKED reveal that the government has been hiding MASSIVE information from the public! This EXPLOSIVE revelation will SHOCK you! Anonymous sources confirm this UNBELIEVABLE story that THEY don't want you to know! Share this before it gets DELETED! The mainstream media is trying to COVER THIS UP but we have the TRUTH!",
+      "summary": "Sensationalist fake news example",
+      "source": 8,
+      "author": "Anonymous",
+      "published_date": "2024-01-12T00:00:00Z",
+      "language": "en",
+      "word_count": 65,
+      "images_count": 0,
+      "meta_data": {"keywords": ["conspiracy", "fake", "sensational"]},
+      "scraping_success": true,
+      "scraping_error": "",
+      "created_at": "2024-01-12T01:00:00Z",
+      "updated_at": "2024-01-12T01:00:00Z"
+    }
+  }
+]

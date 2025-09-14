@@ -1,0 +1,400 @@
+# Arabic translations for Yaqin.ma
+# Copyright (C) 2024
+msgid ""
+msgstr ""
+"Project-Id-Version: Yaqin.ma 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Analyze"
+msgstr "تحليل"
+
+msgid "Sources"
+msgstr "المصادر"
+
+msgid "Statistics"
+msgstr "الإحصائيات"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Admin"
+msgstr "الإدارة"
+
+msgid "Verify News with AI"
+msgstr "تحقق من الأخبار بالذكاء الاصطناعي"
+
+msgid "Instantly detect fake news in Arabic, English, and French using advanced artificial intelligence"
+msgstr "اكتشف الأخبار المزيفة فوراً بالعربية والإنجليزية والفرنسية باستخدام الذكاء الاصطناعي المتقدم"
+
+msgid "Paste news article URL here..."
+msgstr "الصق رابط المقال الإخباري هنا..."
+
+msgid "Articles Analyzed"
+msgstr "المقالات المحللة"
+
+msgid "Analyzed Today"
+msgstr "تم تحليلها اليوم"
+
+msgid "Languages Supported"
+msgstr "اللغات المدعومة"
+
+msgid "Accuracy Rate"
+msgstr "معدل الدقة"
+
+msgid "How It Works"
+msgstr "كيف يعمل"
+
+msgid "1. Submit URL"
+msgstr "١. أدخل الرابط"
+
+msgid "Paste the link of any news article you want to verify"
+msgstr "الصق رابط أي مقال إخباري تريد التحقق منه"
+
+msgid "2. AI Analysis"
+msgstr "٢. التحليل بالذكاء الاصطناعي"
+
+msgid "Our AI models analyze content, sources, and patterns"
+msgstr "تحلل نماذج الذكاء الاصطناعي المحتوى والمصادر والأنماط"
+
+msgid "3. Get Results"
+msgstr "٣. احصل على النتائج"
+
+msgid "Receive detailed analysis with credibility scores"
+msgstr "احصل على تحليل مفصل مع درجات المصداقية"
+
+msgid "Real"
+msgstr "حقيقي"
+
+msgid "Fake"
+msgstr "مزيف"
+
+msgid "Mostly True"
+msgstr "صحيح في الغالب"
+
+msgid "Mostly False"
+msgstr "خاطئ في الغالب"
+
+msgid "Unclear"
+msgstr "غير واضح"
+
+msgid "Satire"
+msgstr "ساخر"
+
+msgid "Analysis Results"
+msgstr "نتائج التحليل"
+
+msgid "Credibility Score"
+msgstr "درجة المصداقية"
+
+msgid "Confidence Level"
+msgstr "مستوى الثقة"
+
+msgid "Article Information"
+msgstr "معلومات المقال"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Published"
+msgstr "تاريخ النشر"
+
+msgid "Word Count"
+msgstr "عدد الكلمات"
+
+msgid "Detailed Analysis"
+msgstr "التحليل المفصل"
+
+msgid "Linguistic Analysis"
+msgstr "التحليل اللغوي"
+
+msgid "Source Reputation"
+msgstr "سمعة المصدر"
+
+msgid "Fact Checking"
+msgstr "التحقق من الحقائق"
+
+msgid "Bias Detection"
+msgstr "كشف التحيز"
+
+msgid "Claims Identified"
+msgstr "الادعاءات المحددة"
+
+msgid "Your Feedback"
+msgstr "رأيك"
+
+msgid "Do you agree with this analysis?"
+msgstr "هل توافق على هذا التحليل؟"
+
+msgid "Submit Feedback"
+msgstr "إرسال الرأي"
+
+msgid "Print Report"
+msgstr "طباعة التقرير"
+
+msgid "Share Results"
+msgstr "مشاركة النتائج"
+
+msgid "Analyze Another"
+msgstr "تحليل آخر"
+
+msgid "Technical Details"
+msgstr "التفاصيل التقنية"
+
+msgid "Analysis ID"
+msgstr "معرف التحليل"
+
+msgid "Analyzed at"
+msgstr "تم التحليل في"
+
+msgid "Processing Time"
+msgstr "وقت المعالجة"
+
+msgid "seconds"
+msgstr "ثانية"
+
+msgid "Models Used"
+msgstr "النماذج المستخدمة"
+
+msgid "News Sources Database"
+msgstr "قاعدة بيانات المصادر الإخبارية"
+
+msgid "All Languages"
+msgstr "جميع اللغات"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "French"
+msgstr "الفرنسية"
+
+msgid "Trust Level"
+msgstr "مستوى الثقة"
+
+msgid "All Levels"
+msgstr "جميع المستويات"
+
+msgid "High"
+msgstr "عالي"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Sort By"
+msgstr "ترتيب حسب"
+
+msgid "Trust Score"
+msgstr "درجة الثقة"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Most Analyzed"
+msgstr "الأكثر تحليلاً"
+
+msgid "Apply Filters"
+msgstr "تطبيق المرشحات"
+
+msgid "Source Name"
+msgstr "اسم المصدر"
+
+msgid "Domain"
+msgstr "النطاق"
+
+msgid "Articles"
+msgstr "المقالات"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Verified"
+msgstr "موثق"
+
+msgid "Blacklisted"
+msgstr "محظور"
+
+msgid "Page"
+msgstr "صفحة"
+
+msgid "of"
+msgstr "من"
+
+msgid "First"
+msgstr "الأولى"
+
+msgid "Previous"
+msgstr "السابقة"
+
+msgid "Next"
+msgstr "التالية"
+
+msgid "Last"
+msgstr "الأخيرة"
+
+msgid "Platform Statistics"
+msgstr "إحصائيات المنصة"
+
+msgid "Total Analyses"
+msgstr "إجمالي التحليلات"
+
+msgid "Articles Processed"
+msgstr "المقالات المعالجة"
+
+msgid "News Sources"
+msgstr "المصادر الإخبارية"
+
+msgid "Visitors Today"
+msgstr "الزوار اليوم"
+
+msgid "Verdict Distribution"
+msgstr "توزيع الأحكام"
+
+msgid "Language Distribution"
+msgstr "توزيع اللغات"
+
+msgid "Analysis Trend (Last 30 Days)"
+msgstr "اتجاه التحليل (آخر 30 يوماً)"
+
+msgid "Top Analyzed Sources"
+msgstr "أكثر المصادر تحليلاً"
+
+msgid "Rank"
+msgstr "الترتيب"
+
+msgid "About Yaqin.ma"
+msgstr "حول يقين.ما"
+
+msgid "Our Mission"
+msgstr "مهمتنا"
+
+msgid "How It Works"
+msgstr "كيف يعمل"
+
+msgid "Technology Stack"
+msgstr "التقنيات المستخدمة"
+
+msgid "Academic Project"
+msgstr "مشروع أكاديمي"
+
+msgid "Contact & Support"
+msgstr "الاتصال والدعم"
+
+msgid "Our Methodology"
+msgstr "منهجيتنا"
+
+msgid "Multi-Layer Analysis Approach"
+msgstr "نهج التحليل متعدد الطبقات"
+
+msgid "Layer 1: Linguistic Analysis"
+msgstr "الطبقة ١: التحليل اللغوي"
+
+msgid "Layer 2: Source Reputation Analysis"
+msgstr "الطبقة ٢: تحليل سمعة المصدر"
+
+msgid "Layer 3: Automated Fact Checking"
+msgstr "الطبقة ٣: التحقق الآلي من الحقائق"
+
+msgid "Layer 4: Bias and Manipulation Detection"
+msgstr "الطبقة ٤: كشف التحيز والتلاعب"
+
+msgid "Verdict Categories"
+msgstr "فئات الأحكام"
+
+msgid "Score Range"
+msgstr "نطاق الدرجات"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Machine Learning Models"
+msgstr "نماذج التعلم الآلي"
+
+msgid "Limitations & Disclaimers"
+msgstr "القيود والتنويهات"
+
+msgid "Important:"
+msgstr "مهم:"
+
+msgid "Start Verifying News Now"
+msgstr "ابدأ التحقق من الأخبار الآن"
+
+msgid "Join thousands of users fighting misinformation"
+msgstr "انضم إلى آلاف المستخدمين في محاربة المعلومات المضللة"
+
+msgid "Analyze Article"
+msgstr "تحليل المقال"
+
+msgid "Analyze News Article"
+msgstr "تحليل المقال الإخباري"
+
+msgid "Enter the URL of a news article to verify its authenticity using our AI-powered analysis."
+msgstr "أدخل رابط المقال الإخباري للتحقق من صحته باستخدام تحليلنا المدعوم بالذكاء الاصطناعي."
+
+msgid "Start Analysis"
+msgstr "بدء التحليل"
+
+msgid "Loading..."
+msgstr "جاري التحميل..."
+
+msgid "Analyzing article... This may take a moment."
+msgstr "جاري تحليل المقال... قد يستغرق هذا لحظات."
+
+msgid "Multi-language"
+msgstr "متعدد اللغات"
+
+msgid "Supports Arabic, English, and French articles"
+msgstr "يدعم المقالات بالعربية والإنجليزية والفرنسية"
+
+msgid "AI-Powered"
+msgstr "مدعوم بالذكاء الاصطناعي"
+
+msgid "Advanced ML models for accurate detection"
+msgstr "نماذج تعلم آلي متقدمة للكشف الدقيق"
+
+msgid "Private"
+msgstr "خاص"
+
+msgid "Your searches are anonymous and secure"
+msgstr "عمليات البحث الخاصة بك مجهولة وآمنة"
+
+msgid "Tips"
+msgstr "نصائح"
+
+msgid "Make sure to use the direct link to the article, not a social media post"
+msgstr "تأكد من استخدام الرابط المباشر للمقال، وليس منشور وسائل التواصل الاجتماعي"
+
+msgid "The analysis works best with text-based news articles"
+msgstr "يعمل التحليل بشكل أفضل مع المقالات الإخبارية النصية"
+
+msgid "Results are more accurate for recent news (within the last year)"
+msgstr "النتائج أكثر دقة للأخبار الحديثة (خلال العام الماضي)"
+
+msgid "You can analyze up to 10 articles per hour as an anonymous user"
+msgstr "يمكنك تحليل ما يصل إلى 10 مقالات في الساعة كمستخدم مجهول"

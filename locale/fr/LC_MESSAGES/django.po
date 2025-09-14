@@ -1,0 +1,400 @@
+# French translations for Yaqin.ma
+# Copyright (C) 2024
+msgid ""
+msgstr ""
+"Project-Id-Version: Yaqin.ma 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "Analyze"
+msgstr "Analyser"
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "Statistics"
+msgstr "Statistiques"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Login"
+msgstr "Connexion"
+
+msgid "Logout"
+msgstr "Déconnexion"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Admin"
+msgstr "Administration"
+
+msgid "Verify News with AI"
+msgstr "Vérifiez les actualités avec l'IA"
+
+msgid "Instantly detect fake news in Arabic, English, and French using advanced artificial intelligence"
+msgstr "Détectez instantanément les fausses nouvelles en arabe, anglais et français grâce à l'intelligence artificielle avancée"
+
+msgid "Paste news article URL here..."
+msgstr "Collez l'URL de l'article ici..."
+
+msgid "Articles Analyzed"
+msgstr "Articles analysés"
+
+msgid "Analyzed Today"
+msgstr "Analysés aujourd'hui"
+
+msgid "Languages Supported"
+msgstr "Langues supportées"
+
+msgid "Accuracy Rate"
+msgstr "Taux de précision"
+
+msgid "How It Works"
+msgstr "Comment ça marche"
+
+msgid "1. Submit URL"
+msgstr "1. Soumettez l'URL"
+
+msgid "Paste the link of any news article you want to verify"
+msgstr "Collez le lien de tout article que vous souhaitez vérifier"
+
+msgid "2. AI Analysis"
+msgstr "2. Analyse IA"
+
+msgid "Our AI models analyze content, sources, and patterns"
+msgstr "Nos modèles d'IA analysent le contenu, les sources et les modèles"
+
+msgid "3. Get Results"
+msgstr "3. Obtenez les résultats"
+
+msgid "Receive detailed analysis with credibility scores"
+msgstr "Recevez une analyse détaillée avec des scores de crédibilité"
+
+msgid "Real"
+msgstr "Réel"
+
+msgid "Fake"
+msgstr "Faux"
+
+msgid "Mostly True"
+msgstr "Plutôt vrai"
+
+msgid "Mostly False"
+msgstr "Plutôt faux"
+
+msgid "Unclear"
+msgstr "Peu clair"
+
+msgid "Satire"
+msgstr "Satire"
+
+msgid "Analysis Results"
+msgstr "Résultats de l'analyse"
+
+msgid "Credibility Score"
+msgstr "Score de crédibilité"
+
+msgid "Confidence Level"
+msgstr "Niveau de confiance"
+
+msgid "Article Information"
+msgstr "Informations sur l'article"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Word Count"
+msgstr "Nombre de mots"
+
+msgid "Detailed Analysis"
+msgstr "Analyse détaillée"
+
+msgid "Linguistic Analysis"
+msgstr "Analyse linguistique"
+
+msgid "Source Reputation"
+msgstr "Réputation de la source"
+
+msgid "Fact Checking"
+msgstr "Vérification des faits"
+
+msgid "Bias Detection"
+msgstr "Détection de biais"
+
+msgid "Claims Identified"
+msgstr "Affirmations identifiées"
+
+msgid "Your Feedback"
+msgstr "Votre avis"
+
+msgid "Do you agree with this analysis?"
+msgstr "Êtes-vous d'accord avec cette analyse?"
+
+msgid "Submit Feedback"
+msgstr "Envoyer votre avis"
+
+msgid "Print Report"
+msgstr "Imprimer le rapport"
+
+msgid "Share Results"
+msgstr "Partager les résultats"
+
+msgid "Analyze Another"
+msgstr "Analyser un autre"
+
+msgid "Technical Details"
+msgstr "Détails techniques"
+
+msgid "Analysis ID"
+msgstr "ID d'analyse"
+
+msgid "Analyzed at"
+msgstr "Analysé le"
+
+msgid "Processing Time"
+msgstr "Temps de traitement"
+
+msgid "seconds"
+msgstr "secondes"
+
+msgid "Models Used"
+msgstr "Modèles utilisés"
+
+msgid "News Sources Database"
+msgstr "Base de données des sources d'actualités"
+
+msgid "All Languages"
+msgstr "Toutes les langues"
+
+msgid "Arabic"
+msgstr "Arabe"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "French"
+msgstr "Français"
+
+msgid "Trust Level"
+msgstr "Niveau de confiance"
+
+msgid "All Levels"
+msgstr "Tous les niveaux"
+
+msgid "High"
+msgstr "Élevé"
+
+msgid "Medium"
+msgstr "Moyen"
+
+msgid "Low"
+msgstr "Faible"
+
+msgid "Sort By"
+msgstr "Trier par"
+
+msgid "Trust Score"
+msgstr "Score de confiance"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Most Analyzed"
+msgstr "Plus analysés"
+
+msgid "Apply Filters"
+msgstr "Appliquer les filtres"
+
+msgid "Source Name"
+msgstr "Nom de la source"
+
+msgid "Domain"
+msgstr "Domaine"
+
+msgid "Articles"
+msgstr "Articles"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Verified"
+msgstr "Vérifié"
+
+msgid "Blacklisted"
+msgstr "Blacklisté"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "of"
+msgstr "de"
+
+msgid "First"
+msgstr "Première"
+
+msgid "Previous"
+msgstr "Précédente"
+
+msgid "Next"
+msgstr "Suivante"
+
+msgid "Last"
+msgstr "Dernière"
+
+msgid "Platform Statistics"
+msgstr "Statistiques de la plateforme"
+
+msgid "Total Analyses"
+msgstr "Total des analyses"
+
+msgid "Articles Processed"
+msgstr "Articles traités"
+
+msgid "News Sources"
+msgstr "Sources d'actualités"
+
+msgid "Visitors Today"
+msgstr "Visiteurs aujourd'hui"
+
+msgid "Verdict Distribution"
+msgstr "Distribution des verdicts"
+
+msgid "Language Distribution"
+msgstr "Distribution des langues"
+
+msgid "Analysis Trend (Last 30 Days)"
+msgstr "Tendance d'analyse (30 derniers jours)"
+
+msgid "Top Analyzed Sources"
+msgstr "Sources les plus analysées"
+
+msgid "Rank"
+msgstr "Rang"
+
+msgid "About Yaqin.ma"
+msgstr "À propos de Yaqin.ma"
+
+msgid "Our Mission"
+msgstr "Notre mission"
+
+msgid "How It Works"
+msgstr "Comment ça fonctionne"
+
+msgid "Technology Stack"
+msgstr "Stack technologique"
+
+msgid "Academic Project"
+msgstr "Projet académique"
+
+msgid "Contact & Support"
+msgstr "Contact et support"
+
+msgid "Our Methodology"
+msgstr "Notre méthodologie"
+
+msgid "Multi-Layer Analysis Approach"
+msgstr "Approche d'analyse multicouche"
+
+msgid "Layer 1: Linguistic Analysis"
+msgstr "Couche 1: Analyse linguistique"
+
+msgid "Layer 2: Source Reputation Analysis"
+msgstr "Couche 2: Analyse de la réputation de la source"
+
+msgid "Layer 3: Automated Fact Checking"
+msgstr "Couche 3: Vérification automatique des faits"
+
+msgid "Layer 4: Bias and Manipulation Detection"
+msgstr "Couche 4: Détection de biais et de manipulation"
+
+msgid "Verdict Categories"
+msgstr "Catégories de verdict"
+
+msgid "Score Range"
+msgstr "Plage de scores"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Machine Learning Models"
+msgstr "Modèles d'apprentissage automatique"
+
+msgid "Limitations & Disclaimers"
+msgstr "Limitations et avertissements"
+
+msgid "Important:"
+msgstr "Important:"
+
+msgid "Start Verifying News Now"
+msgstr "Commencez à vérifier les actualités maintenant"
+
+msgid "Join thousands of users fighting misinformation"
+msgstr "Rejoignez des milliers d'utilisateurs luttant contre la désinformation"
+
+msgid "Analyze Article"
+msgstr "Analyser l'article"
+
+msgid "Analyze News Article"
+msgstr "Analyser un article d'actualité"
+
+msgid "Enter the URL of a news article to verify its authenticity using our AI-powered analysis."
+msgstr "Entrez l'URL d'un article pour vérifier son authenticité avec notre analyse basée sur l'IA."
+
+msgid "Start Analysis"
+msgstr "Démarrer l'analyse"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Analyzing article... This may take a moment."
+msgstr "Analyse de l'article... Cela peut prendre un moment."
+
+msgid "Multi-language"
+msgstr "Multilingue"
+
+msgid "Supports Arabic, English, and French articles"
+msgstr "Prend en charge les articles en arabe, anglais et français"
+
+msgid "AI-Powered"
+msgstr "Alimenté par l'IA"
+
+msgid "Advanced ML models for accurate detection"
+msgstr "Modèles ML avancés pour une détection précise"
+
+msgid "Private"
+msgstr "Privé"
+
+msgid "Your searches are anonymous and secure"
+msgstr "Vos recherches sont anonymes et sécurisées"
+
+msgid "Tips"
+msgstr "Conseils"
+
+msgid "Make sure to use the direct link to the article, not a social media post"
+msgstr "Assurez-vous d'utiliser le lien direct vers l'article, pas un post sur les réseaux sociaux"
+
+msgid "The analysis works best with text-based news articles"
+msgstr "L'analyse fonctionne mieux avec des articles d'actualité basés sur du texte"
+
+msgid "Results are more accurate for recent news (within the last year)"
+msgstr "Les résultats sont plus précis pour les actualités récentes (au cours de la dernière année)"
+
+msgid "You can analyze up to 10 articles per hour as an anonymous user"
+msgstr "Vous pouvez analyser jusqu'à 10 articles par heure en tant qu'utilisateur anonyme"
